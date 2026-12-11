@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>入驻申请 · CEO 全球联盟</title>
+  <meta name="description" content="申请加入 CEO 全球联盟：国家参议院与立法机构可申请成员席位，全球企业领导者可申请 CEO 常务理事席位。在线生成申请回执。">
+  <meta name="theme-color" content="#05090f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CEO 全球联盟">
+  <meta property="og:title" content="入驻申请 · CEO 全球联盟">
+  <meta property="og:description" content="申请加入 CEO 全球联盟：国家参议院与立法机构可申请成员席位，全球企业领导者可申请 CEO 常务理事席位。在线生成申请回执。">
+  <meta property="og:url" content="https://lianchuzhong.github.io/ceo/join.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/join.js" defer></script>
+</head>
+<body data-page="join">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="CEO 全球联盟 · 首页">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.15"/>
+          <ellipse cx="24" cy="24" rx="9.2" ry="21" stroke="currentColor" stroke-width="0.75" opacity=".65"/>
+          <path d="M3 24h42M6.8 13.5h34.4M6.8 34.5h34.4M24 3v42" stroke="currentColor" stroke-width="0.7" opacity=".42"/>
+          <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+        </svg>
+        <span class="brand-text"><strong>CEO 全球联盟</strong><small>GLOBAL CEO ALLIANCE</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a href="index.html" data-nav="home">联盟首页</a>
+        <a href="senate.html" data-nav="senate">参议院名录</a>
+        <a href="ceos.html" data-nav="ceos">CEO 名录</a>
+        <a href="safeguards.html" data-nav="safeguards">保障机制</a>
+        <a href="charter.html" data-nav="charter">联盟章程</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="join.html">申请入驻</a>
+        <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+<section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">联盟首页</a><span class="sep">/</span><span>入驻申请</span></div>
+        <div class="page-hero-row">
+          <div>
+            <h1>加入联盟，<br><em>让下一笔贸易更安全。</em></h1>
+            <p class="lede">
+              国家参议院与立法机构可申请成员席位，全球企业领导者可申请 CEO 常务理事席位。
+              填写下方表单即可在本地生成申请回执，随后通过秘书处邮箱完成正式送达。
+            </p>
+          </div>
+          <aside class="page-hero-side">
+            <div class="phs"><b>5</b><span>工作日资格预审</span></div>
+            <div class="phs"><b>15</b><span>工作日合规尽调</span></div>
+            <div class="phs"><b>195</b><span>现有成员</span></div>
+            <small>Admission · 2027 Cycle</small>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="join-layout">
+          <div>
+            <div class="tabs" role="tablist" aria-label="申请类别">
+              <button class="tab-btn active" id="tabSenate" data-tab="senate" role="tab" aria-selected="true" aria-controls="panelSenate" type="button"><span>01</span>国家参议院 / 立法机构</button>
+              <button class="tab-btn" id="tabCeo" data-tab="ceo" role="tab" aria-selected="false" aria-controls="panelCeo" type="button"><span>02</span>CEO 常务理事</button>
+            </div>
+
+            <div class="tab-panel active" id="panelSenate" data-panel="senate" role="tabpanel" aria-labelledby="tabSenate">
+              <div class="form-intro">
+                <h2>立法机构入驻申请</h2>
+                <p>适用于主权国家的最高立法机构或其授权的参议院、上院。每个国家仅设一个立法机构席位。</p>
+              </div>
+              <form id="senateForm" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="sCountry">国家 / 地区<span class="req">*</span></label>
+                    <input type="text" id="sCountry" name="country" required placeholder="例如：中华人民共和国" autocomplete="country-name">
+                    <span class="err">请填写国家或地区名称</span>
+                  </div>
+                  <div class="field">
+                    <label for="sInstitution">立法机构名称<span class="req">*</span></label>
+                    <input type="text" id="sInstitution" name="institution" required placeholder="例如：全国人民代表大会">
+                    <span class="err">请填写立法机构名称</span>
+                  </div>
+                  <div class="field">
+                    <label for="sInstitutionEn">立法机构英文名</label>
+                    <input type="text" id="sInstitutionEn" name="institutionEn" placeholder="National People's Congress">
+                  </div>
+                  <div class="field">
+                    <label for="sSeat">申请席位<span class="req">*</span></label>
+                    <select id="sSeat" name="seat" required>
+                      <option value="">请选择席位类别</option>
+                      <option>创始成员席位</option>
+                      <option>常任成员席位</option>
+                      <option>成员席位</option>
+                      <option>观察员席位</option>
+                    </select>
+                    <span class="err">请选择席位类别</span>
+                  </div>
+                  <div class="field">
+                    <label for="sRep">指定代表<span class="req">*</span></label>
+                    <input type="text" id="sRep" name="representative" required placeholder="姓名">
+                    <span class="err">请填写指定代表姓名</span>
+                  </div>
+                  <div class="field">
+                    <label for="sPosition">代表职务<span class="req">*</span></label>
+                    <input type="text" id="sPosition" name="position" required placeholder="例如：参议院议长 / 全权代表">
+                    <span class="err">请填写代表职务</span>
+                  </div>
+                  <div class="field">
+                    <label for="sEmail">官方邮箱<span class="req">*</span></label>
+                    <input type="email" id="sEmail" name="email" required placeholder="name@parliament.gov" autocomplete="email">
+                    <span class="err">请填写有效的官方邮箱</span>
+                  </div>
+                  <div class="field">
+                    <label for="sPhone">联系电话</label>
+                    <input type="tel" id="sPhone" name="phone" placeholder="含国家代码" autocomplete="tel">
+                  </div>
+                  <div class="field full">
+                    <label for="sNote">补充说明</label>
+                    <textarea id="sNote" name="note" placeholder="可填写授权情况、区域关切、希望参与的委员会，或需要秘书处协助的事项。"></textarea>
+                    <span class="hint">正式提交时请附上立法机构授权函与代表身份证明。</span>
+                  </div>
+                  <div class="full">
+                    <label class="check">
+                      <input type="checkbox" required>
+                      <span>我确认以上信息真实、准确，代表该立法机构表达入驻意愿，并承诺遵守《CEO 全球联盟章程》及贸易行为准则。</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-foot">
+                  <button class="btn btn-primary btn-lg" type="submit">生成申请回执
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </button>
+                  <p class="form-note">提交不会上传任何数据；回执在浏览器本地生成。请下载后发送至秘书处邮箱完成正式送达。</p>
+                </div>
+                <p id="senateStatus" role="status" style="margin-top:14px;font-size:11px;color:var(--ok)"></p>
+              </form>
+            </div>
+
+            <div class="tab-panel" id="panelCeo" data-panel="ceo" role="tabpanel" aria-labelledby="tabCeo">
+              <div class="form-intro">
+                <h2>CEO 常务理事申请</h2>
+                <p>面向全球或区域头部企业的决策者。申请人须由两名现任成员推荐，并通过联盟合规与利益冲突审查。</p>
+              </div>
+              <form id="ceoForm" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="cName">姓名<span class="req">*</span></label>
+                    <input type="text" id="cName" name="name" required placeholder="中文姓名" autocomplete="name">
+                    <span class="err">请填写姓名</span>
+                  </div>
+                  <div class="field">
+                    <label for="cNameEn">英文名 / 拼音</label>
+                    <input type="text" id="cNameEn" name="nameEn" placeholder="Name as shown on passport">
+                  </div>
+                  <div class="field">
+                    <label for="cCompany">所属机构<span class="req">*</span></label>
+                    <input type="text" id="cCompany" name="company" required placeholder="企业或机构全称" autocomplete="organization">
+                    <span class="err">请填写所属机构</span>
+                  </div>
+                  <div class="field">
+                    <label for="cTitle">现任职务<span class="req">*</span></label>
+                    <input type="text" id="cTitle" name="title" required placeholder="例如：董事长兼首席执行官">
+                    <span class="err">请填写现任职务</span>
+                  </div>
+                  <div class="field">
+                    <label for="cCountry">国家 / 地区<span class="req">*</span></label>
+                    <input type="text" id="cCountry" name="country" required placeholder="企业总部所在国家" autocomplete="country-name">
+                    <span class="err">请填写国家或地区</span>
+                  </div>
+                  <div class="field">
+                    <label for="cSector">产业领域<span class="req">*</span></label>
+                    <select id="cSector" name="sector" required>
+                      <option value="">请选择产业领域</option>
+                      <option>科技与人工智能</option>
+                      <option>金融与投资</option>
+                      <option>能源与气候</option>
+                      <option>先进制造</option>
+                      <option>物流与航运</option>
+                      <option>医疗健康</option>
+                      <option>农业与食品</option>
+                      <option>资源与矿业</option>
+                      <option>消费与零售</option>
+                      <option>专业服务</option>
+                      <option>其他</option>
+                    </select>
+                    <span class="err">请选择产业领域</span>
+                  </div>
+                  <div class="field">
+                    <label for="cScale">企业营收规模<span class="req">*</span></label>
+                    <select id="cScale" name="scale" required>
+                      <option value="">请选择营收区间</option>
+                      <option>1 亿美元以下</option>
+                      <option>1 — 10 亿美元</option>
+                      <option>10 — 100 亿美元</option>
+                      <option>100 亿美元以上</option>
+                      <option>不披露 / 保密</option>
+                    </select>
+                    <span class="err">请选择营收区间</span>
+                  </div>
+                  <div class="field">
+                    <label for="cTier">申请席位<span class="req">*</span></label>
+                    <select id="cTier" name="tier" required>
+                      <option value="">请选择席位类别</option>
+                      <option>全球理事</option>
+                      <option>常务理事</option>
+                      <option>高级会员</option>
+                      <option>注册成员</option>
+                    </select>
+                    <span class="err">请选择席位类别</span>
+                  </div>
+                  <div class="field">
+                    <label for="cEmail">工作邮箱<span class="req">*</span></label>
+                    <input type="email" id="cEmail" name="email" required placeholder="name@company.com" autocomplete="email">
+                    <span class="err">请填写有效的工作邮箱</span>
+                  </div>
+                  <div class="field">
+                    <label for="cPhone">联系电话</label>
+                    <input type="tel" id="cPhone" name="phone" placeholder="含国家代码" autocomplete="tel">
+                  </div>
+                  <div class="field full">
+                    <label for="cIntro">个人 / 企业简介</label>
+                    <textarea id="cIntro" name="intro" placeholder="简要介绍企业业务、国际化布局，以及希望在联盟中推动的议题。"></textarea>
+                    <span class="hint">正式提交时请附两名现任成员的推荐信。</span>
+                  </div>
+                  <div class="full">
+                    <label class="check">
+                      <input type="checkbox" required>
+                      <span>我确认以上信息真实、准确，承诺遵守《CEO 全球联盟章程》与贸易行为准则，并接受联盟的合规与利益冲突审查。</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-foot">
+                  <button class="btn btn-primary btn-lg" type="submit">生成申请回执
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </button>
+                  <p class="form-note">提交不会上传任何数据；回执在浏览器本地生成。请下载后发送至秘书处邮箱完成正式送达。</p>
+                </div>
+                <p id="ceoStatus" role="status" style="margin-top:14px;font-size:11px;color:var(--ok)"></p>
+              </form>
+            </div>
+          </div>
+
+          <aside class="join-aside">
+            <div class="aside-card">
+              <h3><span class="num">01</span>入驻条件</h3>
+              <p><b style="color:var(--ivory-dim)">立法机构</b></p>
+              <ol>
+                <li>主权国家最高立法机构，或经其授权的参议院 / 上院。</li>
+                <li>提交官方授权函与指定代表身份证明。</li>
+                <li>无未决的联盟合规制裁或利益冲突。</li>
+              </ol>
+              <p style="margin-top:16px"><b style="color:var(--ivory-dim)">CEO 成员</b></p>
+              <ol>
+                <li>全球或区域头部企业决策者，企业年营收不低于 1 亿美元或位居行业前 1%。</li>
+                <li>两名现任成员推荐。</li>
+                <li>通过合规、制裁与利益冲突审查。</li>
+              </ol>
+            </div>
+            <div class="aside-card">
+              <h3><span class="num">02</span>入驻流程</h3>
+              <ol>
+                <li>在线生成回执，连同授权 / 推荐文件发送至秘书处。</li>
+                <li>资格预审，5 个工作日内答复。</li>
+                <li>合规与利益冲突尽调，约 15 个工作日。</li>
+                <li>相关理事会表决。</li>
+                <li>联盟公报公示，签发成员证书与风险护照编号。</li>
+              </ol>
+            </div>
+            <div class="aside-card">
+              <h3><span class="num">03</span>秘书处</h3>
+              <p>受理时间：周一至周五 09:00 — 18:00（SGT）<br>工作语言：中文 / English / Français</p>
+              <div class="contact-line">
+                ADMISSION<br><b>secretariat@ceo-alliance.org</b><br><br>MEDIA<br><b>media@ceo-alliance.org</b>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">FAQ</span>
+            <h2 class="section-title">常见问题</h2>
+          </div>
+          <p class="section-sub">关于席位、会费、否决权与风险护照的常见疑问。如需进一步说明，请联系秘书处。</p>
+        </div>
+        <div class="faq">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">入驻联盟需要缴纳费用吗？
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="faq-a">联盟不收取任何代价性席位费。成员按经济体量或企业规模缴纳年度会费，专项用于评估、仲裁、补偿基金与秘书处运营。会费标准由联盟大会批准，并向全体成员公开。</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">一票否决权会不会被滥用？
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="faq-a">否决必须附具评估报告、书面理由与可验证证据，并经伦理与利益冲突委员会复核。明显缺乏依据的否决，可由大会经三分之二多数暂停否决权一个任期。权力与责任始终对等。</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">CEO 风险护照等同于保险吗？
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="faq-a">不等同。风险护照是联盟背书的识别、缓释与救济安排，帮助成员在出发前看清风险、在事发后快速获得支持。具体保障范围、保额与除外责任，由风险保障院与成员保险机构另行约定。</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">申请通常需要多久？
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="faq-a">资格预审 5 个工作日，合规与利益冲突尽调约 15 个工作日。理事会表决视会期安排，通常在受理后 60 日内完成。涉及复杂股权结构或跨境制裁审查的，可能延长 30 日。</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">我的申请资料会被公开吗？
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="faq-a">仅公示经成员授权的姓名、机构、国家与席位信息。财务资料、合规尽调材料与个人联系方式不对外公开，仅用于联盟内部审查，并按联盟数据保护政策保存。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-panel">
+        <button class="modal-close" data-close aria-label="关闭">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <span class="eyebrow">Application Receipt</span>
+        <h3 id="receiptTitle" style="font-family:var(--serif);font-size:26px;font-weight:600;margin-top:12px">申请回执已生成</h3>
+        <p style="margin-top:8px;font-size:11.5px;color:var(--muted)">回执编号 <b class="mono" id="receiptId" style="color:var(--gold-2);font-weight:500"></b></p>
+        <div class="receipt" id="receiptBody" style="margin-top:22px"></div>
+        <div class="receipt-actions">
+          <button class="btn btn-primary btn-sm" id="copyReceipt" type="button" data-autofocus>复制回执</button>
+          <button class="btn btn-ghost btn-sm" id="downloadReceipt" type="button">下载 .txt</button>
+          <a class="btn btn-ghost btn-sm" id="mailReceipt" href="mailto:secretariat@ceo-alliance.org">通过邮件发送</a>
+        </div>
+        <p class="receipt-note">
+          回执在浏览器本地生成，未上传至任何服务器。请将回执与授权 / 推荐文件发送至
+          <b>secretariat@ceo-alliance.org</b>，秘书处将在 5 个工作日内确认收悉。
+        </p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="CEO 全球联盟 · 首页">
+            <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.15"/>
+          <ellipse cx="24" cy="24" rx="9.2" ry="21" stroke="currentColor" stroke-width="0.75" opacity=".65"/>
+          <path d="M3 24h42M6.8 13.5h34.4M6.8 34.5h34.4M24 3v42" stroke="currentColor" stroke-width="0.7" opacity=".42"/>
+          <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+        </svg>
+            <span class="brand-text"><strong>CEO 全球联盟</strong><small>GLOBAL CEO ALLIANCE</small></span>
+          </a>
+          <p>联结各国立法机构与全球企业领导者，以多边利益评估、风险护照与独立仲裁，让跨境贸易不损害任何一方的利益。</p>
+          <div class="footer-locations">Secretariat · Singapore / Geneva / Beijing<br>195 Legislatures · 6 Continents · Est. 2024</div>
+        </div>
+        <div class="footer-col">
+          <h4>联盟</h4>
+          <a href="index.html">联盟首页</a>
+          <a href="charter.html">联盟章程</a>
+          <a href="charter.html#article-5">治理架构</a>
+          <a href="index.html#bulletins">年度公报</a>
+        </div>
+        <div class="footer-col">
+          <h4>名录</h4>
+          <a href="senate.html">参议院名录</a>
+          <a href="ceos.html">CEO 名录</a>
+          <a href="senate.html#mapSection">全球版图</a>
+          <a href="join.html">入驻申请</a>
+        </div>
+        <div class="footer-col">
+          <h4>机制</h4>
+          <a href="safeguards.html#assessment">国家利益评估</a>
+          <a href="safeguards.html#passport">CEO 风险护照</a>
+          <a href="safeguards.html#arbitration">仲裁与补偿</a>
+          <a href="safeguards.html#redlines">合规红线</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <a href="mailto:secretariat@ceo-alliance.org">秘书处邮箱</a>
+          <a href="join.html#faq">常见问题</a>
+          <a href="mailto:media@ceo-alliance.org">媒体联络</a>
+          <a href="charter.html">章程公示</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> CEO 全球联盟 · Global CEO Alliance</span>
+        <span class="legal">成员数据由联盟秘书处维护；本网站内容不构成法律意见，具体权利义务以联盟章程及成员协议为准。</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

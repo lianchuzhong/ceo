@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CEO 名录 · CEO 全球联盟</title>
+  <meta name="description" content="浏览 CEO 全球联盟常务理事名录：来自 19 个国家的 24 位全球企业领导者，覆盖科技、能源、金融、制造、医疗、农业与物流等产业。">
+  <meta name="theme-color" content="#05090f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CEO 全球联盟">
+  <meta property="og:title" content="CEO 名录 · CEO 全球联盟">
+  <meta property="og:description" content="浏览 CEO 全球联盟常务理事名录：来自 19 个国家的 24 位全球企业领导者，覆盖科技、能源、金融、制造、医疗、农业与物流等产业。">
+  <meta property="og:url" content="https://lianchuzhong.github.io/ceo/ceos.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/ceos.js" defer></script>
+</head>
+<body data-page="ceos">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="CEO 全球联盟 · 首页">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.15"/>
+          <ellipse cx="24" cy="24" rx="9.2" ry="21" stroke="currentColor" stroke-width="0.75" opacity=".65"/>
+          <path d="M3 24h42M6.8 13.5h34.4M6.8 34.5h34.4M24 3v42" stroke="currentColor" stroke-width="0.7" opacity=".42"/>
+          <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+        </svg>
+        <span class="brand-text"><strong>CEO 全球联盟</strong><small>GLOBAL CEO ALLIANCE</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a href="index.html" data-nav="home">联盟首页</a>
+        <a href="senate.html" data-nav="senate">参议院名录</a>
+        <a href="ceos.html" data-nav="ceos">CEO 名录</a>
+        <a href="safeguards.html" data-nav="safeguards">保障机制</a>
+        <a href="charter.html" data-nav="charter">联盟章程</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="join.html">申请入驻</a>
+        <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+<section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">联盟首页</a><span class="sep">/</span><span>CEO 名录</span></div>
+        <div class="page-hero-row">
+          <div>
+            <h1>全球顶级企业领导者，<br><em>在同一套规则下合作。</em></h1>
+            <p class="lede">
+              常务理事会由 <strong>24 位来自 19 个国家的企业决策者</strong>组成，覆盖科技、能源、金融、制造、医疗、农业、物流等九大产业。
+              他们参与规则制定、多边听证与利益冲突审查，也率先适用联盟的 CEO 风险护照。
+            </p>
+          </div>
+          <aside class="page-hero-side">
+            <div class="phs"><b data-stat="ceos">24</b><span>常务理事</span></div>
+            <div class="phs"><b data-stat="ceoCountries">19</b><span>代表国家</span></div>
+            <div class="phs"><b data-stat="ceoSectors">9</b><span>产业领域</span></div>
+            <small>Council · 2026 — 2028 Term</small>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="toolbar" style="border-top:0;padding-top:0">
+          <label class="search-box">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span class="sr-only">搜索 CEO 成员</span>
+            <input type="search" id="ceoSearch" placeholder="搜索姓名、机构、产业或国家" autocomplete="off">
+          </label>
+          <div class="chips" id="ceoRegionChips"></div>
+          <div class="toolbar-right">
+            <div class="select-wrap">
+              <label class="sr-only" for="sectorFilter">产业领域</label>
+              <select id="sectorFilter">
+                <option value="all">全部产业领域</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="result-line" id="ceoResultLine"></div>
+        <div class="ceo-grid" id="ceoGrid"></div>
+        <p style="margin-top:36px;font-size:10.5px;line-height:1.9;color:var(--muted-2);max-width:840px">
+          本页展示 24 位常务理事代表。完整注册成员名录（1,286 位）由联盟秘书处按季度更新，成员可登录联盟内网查阅。
+          所有公示信息均经成员本人授权；风险护照编号为联盟内部识别码，不构成任何形式的保险凭证。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div>
+            <h2>让企业家的下一次出海，<br>不再是一场孤注一掷。</h2>
+            <p>常务理事席位每两年改选一次。2027 年度提名现已开放。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="join.html?type=ceo">申请 CEO 席位
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="safeguards.html#passport">了解风险护照</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal" id="ceoModal" role="dialog" aria-modal="true" aria-labelledby="ceoModalTitle">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-panel">
+        <button class="modal-close" data-close aria-label="关闭">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div id="ceoModalBody"></div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="CEO 全球联盟 · 首页">
+            <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.15"/>
+          <ellipse cx="24" cy="24" rx="9.2" ry="21" stroke="currentColor" stroke-width="0.75" opacity=".65"/>
+          <path d="M3 24h42M6.8 13.5h34.4M6.8 34.5h34.4M24 3v42" stroke="currentColor" stroke-width="0.7" opacity=".42"/>
+          <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+        </svg>
+            <span class="brand-text"><strong>CEO 全球联盟</strong><small>GLOBAL CEO ALLIANCE</small></span>
+          </a>
+          <p>联结各国立法机构与全球企业领导者，以多边利益评估、风险护照与独立仲裁，让跨境贸易不损害任何一方的利益。</p>
+          <div class="footer-locations">Secretariat · Singapore / Geneva / Beijing<br>195 Legislatures · 6 Continents · Est. 2024</div>
+        </div>
+        <div class="footer-col">
+          <h4>联盟</h4>
+          <a href="index.html">联盟首页</a>
+          <a href="charter.html">联盟章程</a>
+          <a href="charter.html#article-5">治理架构</a>
+          <a href="index.html#bulletins">年度公报</a>
+        </div>
+        <div class="footer-col">
+          <h4>名录</h4>
+          <a href="senate.html">参议院名录</a>
+          <a href="ceos.html">CEO 名录</a>
+          <a href="senate.html#mapSection">全球版图</a>
+          <a href="join.html">入驻申请</a>
+        </div>
+        <div class="footer-col">
+          <h4>机制</h4>
+          <a href="safeguards.html#assessment">国家利益评估</a>
+          <a href="safeguards.html#passport">CEO 风险护照</a>
+          <a href="safeguards.html#arbitration">仲裁与补偿</a>
+          <a href="safeguards.html#redlines">合规红线</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <a href="mailto:secretariat@ceo-alliance.org">秘书处邮箱</a>
+          <a href="join.html#faq">常见问题</a>
+          <a href="mailto:media@ceo-alliance.org">媒体联络</a>
+          <a href="charter.html">章程公示</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> CEO 全球联盟 · Global CEO Alliance</span>
+        <span class="legal">成员数据由联盟秘书处维护；本网站内容不构成法律意见，具体权利义务以联盟章程及成员协议为准。</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

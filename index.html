@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CEO 全球联盟 · 让跨境贸易不损害任何国家的利益</title>
+  <meta name="description" content="CEO 全球联盟联结 195 个国家的立法机构与 1,286 位企业领导者，以国家利益影响评估、CEO 风险护照与独立仲裁，建立可验证的全球贸易利益平衡机制。">
+  <meta name="theme-color" content="#05090f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CEO 全球联盟">
+  <meta property="og:title" content="CEO 全球联盟 · 让跨境贸易不损害任何国家的利益">
+  <meta property="og:description" content="CEO 全球联盟联结 195 个国家的立法机构与 1,286 位企业领导者，以国家利益影响评估、CEO 风险护照与独立仲裁，建立可验证的全球贸易利益平衡机制。">
+  <meta property="og:url" content="https://lianchuzhong.github.io/ceo/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/world-map.js" defer></script>
+  <script src="assets/js/worldmap.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="CEO 全球联盟 · 首页">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.15"/>
+          <ellipse cx="24" cy="24" rx="9.2" ry="21" stroke="currentColor" stroke-width="0.75" opacity=".65"/>
+          <path d="M3 24h42M6.8 13.5h34.4M6.8 34.5h34.4M24 3v42" stroke="currentColor" stroke-width="0.7" opacity=".42"/>
+          <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+        </svg>
+        <span class="brand-text"><strong>CEO 全球联盟</strong><small>GLOBAL CEO ALLIANCE</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a href="index.html" data-nav="home">联盟首页</a>
+        <a href="senate.html" data-nav="senate">参议院名录</a>
+        <a href="ceos.html" data-nav="ceos">CEO 名录</a>
+        <a href="safeguards.html" data-nav="safeguards">保障机制</a>
+        <a href="charter.html" data-nav="charter">联盟章程</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="join.html">申请入驻</a>
+        <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+<section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Global CEO Alliance · Est. 2024</span>
+          <h1>让每一笔跨境贸易，<br>都不损害<span class="accent">任何一个国家</span><br class="br-desktop">的利益。</h1>
+          <p class="hero-lede">
+            CEO 全球联盟联结 <strong>195 个国家的立法机构</strong>与 <strong>1,286 位顶级企业领导者</strong>，
+            以多边利益评估、CEO 风险护照与独立仲裁，为全球贸易建立可验证的平衡机制。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="join.html">申请入驻
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="senate.html">查看参议院名录</a>
+          </div>
+          <div class="hero-note"><span class="dot"></span>2026 年度成员公示已开放 · 秘书处受理中</div>
+          <div class="hero-stats">
+            <div class="hero-stat"><b><span class="num" data-count="195">0</span><span>+</span></b><small>立法机构成员</small></div>
+            <div class="hero-stat"><b><span class="num" data-count="1286">0</span></b><small>CEO 注册成员</small></div>
+            <div class="hero-stat"><b><span class="num" data-count="86">0</span><span>%</span></b><small>风险护照互认覆盖</small></div>
+          </div>
+        </div>
+        <div class="globe-wrap">
+          <canvas id="globeCanvas" role="img" aria-label="全球成员网络：195 个立法机构成员分布示意图"></canvas>
+          <span class="globe-corner tl" aria-hidden="true"></span>
+          <span class="globe-corner tr" aria-hidden="true"></span>
+          <span class="globe-corner bl" aria-hidden="true"></span>
+          <span class="globe-corner br" aria-hidden="true"></span>
+          <div class="globe-tag top"><span class="pulse"></span><b>195</b> LEGISLATURES<br><b>6</b> CONTINENTS</div>
+          <div class="globe-tag bottom"><b>1,286</b> CEO MEMBERS<br><b>0</b> TOLERATED HARM</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="countryMarquee"></div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">01 / Mandate</span>
+            <h2 class="section-title">贸易不应有输家，<br><em>风险不应由企业家独自承担。</em></h2>
+          </div>
+          <p class="section-sub">
+            联盟的职责只有三件：守住每一个国家的利益底线，为 CEO 清除跨境经营的不确定性，
+            并让规则由所有参与者共同制定、共同监督。
+          </p>
+        </div>
+        <div class="mission-grid">
+          <article class="mission-card" data-reveal>
+            <div class="mission-top">
+              <span class="mission-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg>
+              </span>
+              <span class="mission-num">M / 01</span>
+            </div>
+            <h3>国家利益守护</h3>
+            <p>每一项跨境贸易计划都必须通过六维国家利益影响评估。任一成员国认为本国利益受损，即可触发一票否决与补偿程序。</p>
+            <ul class="mini-list">
+              <li>六维影响评估 · 强制申报</li>
+              <li>一票否决 · 15 日响应</li>
+              <li>贸易利益补偿基金</li>
+            </ul>
+          </article>
+          <article class="mission-card" data-reveal style="--delay:.08s">
+            <div class="mission-top">
+              <span class="mission-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+              <span class="mission-num">M / 02</span>
+            </div>
+            <h3>CEO 风险归零</h3>
+            <p>为成员提供覆盖合规、政治、结算、人身与知识产权的「风险护照」，让企业家把时间还给创造价值本身。</p>
+            <ul class="mini-list">
+              <li>八类风险 · 一证覆盖</li>
+              <li>24 小时应急响应</li>
+              <li>多边通行与快速救济</li>
+            </ul>
+          </article>
+          <article class="mission-card" data-reveal style="--delay:.16s">
+            <div class="mission-top">
+              <span class="mission-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 6h6L6 7zM18 7l-3 6h6l-3-6z"/></svg>
+              </span>
+              <span class="mission-num">M / 03</span>
+            </div>
+            <h3>规则多边共建</h3>
+            <p>由六大洲理事会共同制定贸易行为准则，秘书处独立执行，仲裁院终局裁决。任何成员都拥有平等的提案与监督权。</p>
+            <ul class="mini-list">
+              <li>195 席联盟大会</li>
+              <li>六洲理事会 · 轮值机制</li>
+              <li>独立仲裁院 · 90 日结案</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="metrics">
+          <div class="metric" data-reveal>
+            <b><span data-count="195">0</span></b>
+            <span>入驻立法机构</span>
+            <small>United Nations · 193 + 2</small>
+          </div>
+          <div class="metric" data-reveal style="--delay:.06s">
+            <b><span data-count="1286">0</span></b>
+            <span>CEO 注册成员</span>
+            <small>Across 19 Countries</small>
+          </div>
+          <div class="metric" data-reveal style="--delay:.12s">
+            <b><span data-count="24">0</span></b>
+            <span>创始成员席位</span>
+            <small>Founding Members</small>
+          </div>
+          <div class="metric" data-reveal style="--delay:.18s">
+            <b><span data-count="86">0</span><span class="suffix">%</span></b>
+            <span>风险护照互认率</span>
+            <small>Risk Passport Coverage</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section map-section" id="mapSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">02 / Membership</span>
+            <h2 class="section-title">全球入驻版图</h2>
+          </div>
+          <p class="section-sub">
+            从联合国 193 个会员国到 2 个观察员国，<strong>195 个立法机构</strong>已完成入驻。
+            点击地图上的国家，查看其参议院席位、入驻时间与代表企业。
+          </p>
+        </div>
+        <div class="map-shell" data-reveal>
+          <div class="map-stage">
+            <div id="homeMap"></div>
+            <div class="map-tooltip" id="mapTooltip" role="status"></div>
+            <div class="map-legend">
+              <span><i class="r-asia"></i>亚洲</span>
+              <span><i class="r-europe"></i>欧洲</span>
+              <span><i class="r-africa"></i>非洲</span>
+              <span><i class="r-namerica"></i>北美洲</span>
+              <span><i class="r-samerica"></i>南美洲</span>
+              <span><i class="r-oceania"></i>大洋洲</span>
+              <span><i class="o"></i>微型国家</span>
+            </div>
+          </div>
+          <aside class="map-aside">
+            <span class="aside-kicker">Membership Register · 2026</span>
+            <div class="aside-code-row">
+              <div class="code-badge">195</div>
+              <div><h3>立法机构已入驻<small>193 个会员国 + 2 个观察员国</small></h3></div>
+            </div>
+            <div class="aside-body" id="regionCounts"></div>
+            <div class="aside-foot">
+              <div class="aside-count"><span>创始成员</span><b>24</b></div>
+              <a class="text-link" href="senate.html">打开完整参议院名录
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <p class="aside-hint">名录按联合国会员国序列编制<br>席位信息由联盟秘书处维护</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">03 / Protocol</span>
+            <h2 class="section-title">每一笔贸易，<em>都要走过五道关口。</em></h2>
+          </div>
+          <p class="section-sub">从申报到放行，联盟以固定时限压缩不确定性；放行之后，利益监测仍在持续。</p>
+        </div>
+        <div class="process">
+          <div class="process-step" data-reveal>
+            <span class="num">STEP 01</span>
+            <h4>申报备案</h4>
+            <p>成员提交交易结构、目的国、金额与供应链信息，进入联盟贸易登记簿。</p>
+            <span class="dur">3 个工作日</span>
+          </div>
+          <div class="process-step" data-reveal style="--delay:.06s">
+            <span class="num">STEP 02</span>
+            <h4>六维评估</h4>
+            <p>评估委员会就产业、就业、财政、环境、技术数据与民生供应出具独立报告。</p>
+            <span class="dur">15 个工作日</span>
+          </div>
+          <div class="process-step" data-reveal style="--delay:.12s">
+            <span class="num">STEP 03</span>
+            <h4>多边听证</h4>
+            <p>相关成员国、行业协会与工会可列席听证，提出利益关切与修正建议。</p>
+            <span class="dur">7 个工作日</span>
+          </div>
+          <div class="process-step" data-reveal style="--delay:.18s">
+            <span class="num">STEP 04</span>
+            <h4>风险定价</h4>
+            <p>风险保障院核定保费、担保与豁免组合，签发 CEO 风险护照附加条款。</p>
+            <span class="dur">5 个工作日</span>
+          </div>
+          <div class="process-step" data-reveal style="--delay:.24s">
+            <span class="num">STEP 05</span>
+            <h4>放行与监测</h4>
+            <p>签发多边贸易通行凭证，并对价格、就业、环境与舆情指标实施持续监测。</p>
+            <span class="dur">持续进行</span>
+          </div>
+        </div>
+        <div style="margin-top:40px">
+          <a class="text-link" href="safeguards.html">阅读完整保障机制
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">04 / Council</span>
+            <h2 class="section-title">全球常务理事</h2>
+          </div>
+          <p class="section-sub">24 位来自 19 个国家的企业决策者组成常务理事会，代表联盟成员参与规则制定与多边听证。</p>
+        </div>
+        <div class="ceo-grid" id="featuredCeos"></div>
+        <div style="margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+          <a class="text-link" href="ceos.html">查看全部 CEO 名录
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="mono" style="font-size:9px;letter-spacing:.16em;color:var(--muted-2)">1,286 REGISTERED MEMBERS · 24 COUNCIL SEATS</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" id="bulletins">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">05 / Bulletin</span>
+            <h2 class="section-title">联盟公报</h2>
+          </div>
+          <p class="section-sub">规则生效、机制更新与仲裁结果，均在此向全体成员与公众公示。</p>
+        </div>
+        <div class="news-list">
+          <a class="news-item" href="charter.html#article-7">
+            <time datetime="2026-12-04">2026.12.04</time>
+            <div>
+              <h4>《跨境贸易国家利益影响评估准则》第三版正式生效</h4>
+              <p class="news-meta">规则更新 · 新增技术数据与民生供应两项强制评估指标</p>
+            </div>
+            <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="news-item" href="safeguards.html#passport">
+            <time datetime="2026-11-18">2026.11.18</time>
+            <div>
+              <h4>「CEO 风险护照」完成 12 国互认，覆盖 86% 联盟贸易额</h4>
+              <p class="news-meta">机制进展 · 新增政治风险、汇率结算与人身安全三项互认条款</p>
+            </div>
+            <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="news-item" href="safeguards.html#arbitration">
+            <time datetime="2026-10-29">2026.10.29</time>
+            <div>
+              <h4>联盟仲裁院首例多边利益补偿案达成和解</h4>
+              <p class="news-meta">仲裁公示 · 从受理到补偿到位用时 63 天，三方成员均未提出异议</p>
+            </div>
+            <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <blockquote class="pullquote" data-reveal>
+          贸易的目的不是让一方赢，<br>而是让所有参与者都不输。
+          <cite>联盟创始宣言 · 2024</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div>
+            <h2>你的国家，或你的企业，<br>都值得一个更安全的贸易秩序。</h2>
+            <p>国家参议院与全球企业领导者，现可提交 2027 年度入驻申请。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="join.html">开始申请
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="charter.html">阅读联盟章程</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="CEO 全球联盟 · 首页">
+            <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.15"/>
+          <ellipse cx="24" cy="24" rx="9.2" ry="21" stroke="currentColor" stroke-width="0.75" opacity=".65"/>
+          <path d="M3 24h42M6.8 13.5h34.4M6.8 34.5h34.4M24 3v42" stroke="currentColor" stroke-width="0.7" opacity=".42"/>
+          <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+        </svg>
+            <span class="brand-text"><strong>CEO 全球联盟</strong><small>GLOBAL CEO ALLIANCE</small></span>
+          </a>
+          <p>联结各国立法机构与全球企业领导者，以多边利益评估、风险护照与独立仲裁，让跨境贸易不损害任何一方的利益。</p>
+          <div class="footer-locations">Secretariat · Singapore / Geneva / Beijing<br>195 Legislatures · 6 Continents · Est. 2024</div>
+        </div>
+        <div class="footer-col">
+          <h4>联盟</h4>
+          <a href="index.html">联盟首页</a>
+          <a href="charter.html">联盟章程</a>
+          <a href="charter.html#article-5">治理架构</a>
+          <a href="index.html#bulletins">年度公报</a>
+        </div>
+        <div class="footer-col">
+          <h4>名录</h4>
+          <a href="senate.html">参议院名录</a>
+          <a href="ceos.html">CEO 名录</a>
+          <a href="senate.html#mapSection">全球版图</a>
+          <a href="join.html">入驻申请</a>
+        </div>
+        <div class="footer-col">
+          <h4>机制</h4>
+          <a href="safeguards.html#assessment">国家利益评估</a>
+          <a href="safeguards.html#passport">CEO 风险护照</a>
+          <a href="safeguards.html#arbitration">仲裁与补偿</a>
+          <a href="safeguards.html#redlines">合规红线</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <a href="mailto:secretariat@ceo-alliance.org">秘书处邮箱</a>
+          <a href="join.html#faq">常见问题</a>
+          <a href="mailto:media@ceo-alliance.org">媒体联络</a>
+          <a href="charter.html">章程公示</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> CEO 全球联盟 · Global CEO Alliance</span>
+        <span class="legal">成员数据由联盟秘书处维护；本网站内容不构成法律意见，具体权利义务以联盟章程及成员协议为准。</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
