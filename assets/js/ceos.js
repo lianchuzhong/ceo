@@ -18,6 +18,7 @@
   };
 
   var ceos = CA.ceos || [];
+  var INVITE = CA.inviteStatus || "正在邀请";
   var state = { region: "all", sector: "all", q: "", country: "" };
 
   function sectorName(k) { return SECTORS[k] || k; }
@@ -130,8 +131,8 @@
 
   function cardHtml(c) {
     var country = UI.country(c.c);
-    return '<button class="ceo-card" data-ceo="' + c.id + '" aria-label="查看' + UI.esc(c.zh) + '的成员资料">' +
-      '<span class="corner-mark" aria-hidden="true"></span>' +
+    return '<button class="ceo-card" data-ceo="' + c.id + '" data-invite="true" aria-label="查看' + UI.esc(c.zh) + '的邀请资料，' + UI.esc(INVITE) + '">' +
+      '<span class="invite-chip">' + UI.esc(INVITE) + "</span>" +
       '<span class="ceo-avatar ' + (UI.isLatin(c) ? "latin" : "") + '">' + UI.esc(UI.initials(c)) + "</span>" +
       '<span class="ceo-name">' + UI.esc(c.zh) + "<small>" + UI.esc(c.en) + "</small></span>" +
       '<span class="ceo-role"><b>' + UI.esc(c.org) + "</b>" + UI.esc(c.role) + "</span>" +
@@ -144,10 +145,10 @@
     if (!grid) return;
     var list = filtered();
     if (resultLine) {
-      resultLine.innerHTML = "<span>共 <b>" + list.length + "</b> 位常务理事</span><span>按入驻时间与全球席位排序</span>";
+      resultLine.innerHTML = "<span>共 <b>" + list.length + "</b> 位正在邀请的常务理事人选</span><span>全部条目标注「" + UI.esc(INVITE) + "」</span>";
     }
     if (!list.length) {
-      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><b>没有匹配的成员</b>试试其他姓名、机构或产业领域。</div>';
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><b>没有匹配的邀请对象</b>试试其他姓名、机构或产业领域。</div>';
       return;
     }
     grid.innerHTML = list.map(cardHtml).join("");
@@ -172,19 +173,20 @@
     modalBody.innerHTML =
       '<div class="ceo-modal-head">' +
       '<span class="ceo-avatar ' + (UI.isLatin(c) ? "latin" : "") + '">' + UI.esc(UI.initials(c)) + "</span>" +
-      "<div><span class=\"eyebrow\" style=\"font-size:8px\">" + UI.esc(c.tier) + "</span>" +
+      "<div><span class=\"eyebrow\" style=\"font-size:8px\">" + UI.esc(INVITE) + " · " + UI.esc(c.tier) + "</span>" +
       '<h3 id="ceoModalTitle">' + UI.esc(c.zh) + "</h3>" +
       '<div class="en">' + UI.esc(c.en) + "</div>" +
-      '<div class="org"><b>' + UI.esc(c.org) + "</b> · " + UI.esc(c.role) + "</div></div></div>" +
+      '<div class="org"><b>' + UI.esc(c.org) + "</b> · " + UI.esc(c.role) + "</div>" +
+      '<div class="invite-row"><span class="invite-chip">' + UI.esc(INVITE) + "</span></div></div></div>" +
       '<div class="modal-meta">' +
       "<div><dt>国家 / 地区</dt><dd>" + UI.esc(country ? country.zh : c.c) + " · " + UI.esc(country ? UI.region(country.reg).zh : "") + "</dd></div>" +
       "<div><dt>产业领域</dt><dd>" + UI.esc(sectorName(c.sec)) + "</dd></div>" +
-      "<div><dt>联盟席位</dt><dd>" + UI.esc(c.tier) + "</dd></div>" +
-      "<div><dt>入驻时间</dt><dd class=\"mono\">" + UI.date(c.since) + "</dd></div>" +
+      "<div><dt>邀请席位</dt><dd>" + UI.esc(c.tier) + "</dd></div>" +
+      "<div><dt>邀请时间</dt><dd class=\"mono\">" + UI.date(c.since) + "</dd></div>" +
       "</div>" +
       '<p class="modal-bio">' + UI.esc(c.bio) + "</p>" +
       '<div class="modal-tags">' + (c.tags || []).map(function (t) { return "<span>" + UI.esc(t) + "</span>"; }).join("") + "</div>" +
-      '<div class="modal-passport"><span>CEO Risk Passport · 风险护照编号</span><b>' + UI.esc(c.passport) + "</b></div>";
+      '<div class="modal-passport"><span>CEO Risk Passport · 风险护照预留编号</span><b>' + UI.esc(c.passport) + "</b></div>";
     UI.openModal("ceoModal");
     if (history.replaceState) history.replaceState(null, "", "#" + c.id);
   }

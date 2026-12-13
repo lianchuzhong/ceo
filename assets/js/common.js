@@ -18,7 +18,7 @@
     return { k: k, zh: k, en: k };
   };
   UI.regionClass = function (k) { return "reg-" + (k || "asia"); };
-  UI.tierName = function (t) { return t === 1 ? "创始成员" : t === 2 ? "常任成员" : "成员"; };
+  UI.tierName = function (t) { return t === 1 ? "创始席位" : t === 2 ? "常任席位" : "成员席位"; };
   UI.tierClass = function (t) { return "tier-chip t" + (t || 3); };
   UI.country = function (code) {
     var list = CA.countries || [];

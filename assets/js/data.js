@@ -1,6 +1,7 @@
-/* CEO 全球联盟 · 站点数据（成员名录为示例数据，可由联盟秘书处替换） */
+/* CEO 全球联盟 · 站点数据（邀请名录为示例数据，可由联盟秘书处替换） */
 window.CEOA = {
-  meta: { updated: "2026-12-12", name: "CEO 全球联盟", nameEn: "Global CEO Alliance" },
+  meta: { updated: "2026-12-14", name: "CEO 全球联盟", nameEn: "Global CEO Alliance" },
+  inviteStatus: "正在邀请",
   regions: [{"k":"asia","zh":"亚洲","en":"Asia"},{"k":"europe","zh":"欧洲","en":"Europe"},{"k":"africa","zh":"非洲","en":"Africa"},{"k":"namerica","zh":"北美洲","en":"North America"},{"k":"samerica","zh":"南美洲","en":"South America"},{"k":"oceania","zh":"大洋洲","en":"Oceania"}],
   countries: [
     {"c":"AF","zh":"阿富汗","en":"Afghanistan","cap":"喀布尔","reg":"asia","leg":"国民议会长老院","legEn":"House of Elders","t":3,"d":"2025-01-12","lat":33,"lng":65,"area":652230},

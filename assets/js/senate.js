@@ -7,6 +7,7 @@
 
   var state = { region: "all", tier: "all", q: "", selected: "CN", limit: 60 };
   var countries = CA.countries || [];
+  var INVITE = CA.inviteStatus || "正在邀请";
 
   function setStat(name, value) {
     UI.qsa('[data-stat="' + name + '"]').forEach(function (el) { el.textContent = value; });
@@ -35,23 +36,24 @@
 
   function detailHtml(c) {
     var ceoN = UI.ceoCount(c.c);
-    var seat = c.t === 1 ? "创始席位" : c.t === 2 ? "常任席位" : "成员席位";
+    var seat = UI.tierName(c.t);
     var rel = ceoN > 0
-      ? '<a class="btn btn-ghost btn-sm btn-block" href="ceos.html?country=' + c.c + '">查看该国 CEO 名录 <span aria-hidden="true">→</span></a>'
-      : '<a class="btn btn-ghost btn-sm btn-block" href="ceos.html">浏览全球 CEO 名录 <span aria-hidden="true">→</span></a>';
-    return '<span class="aside-kicker">Selected Member · 已入驻</span>' +
+      ? '<a class="btn btn-ghost btn-sm btn-block" href="ceos.html?country=' + c.c + '">查看该国 CEO 邀请名录 <span aria-hidden="true">→</span></a>'
+      : '<a class="btn btn-ghost btn-sm btn-block" href="ceos.html">浏览全球 CEO 邀请名录 <span aria-hidden="true">→</span></a>';
+    return '<span class="aside-kicker">Invitation in Progress · ' + UI.esc(INVITE) + "</span>" +
       '<div class="aside-code-row"><div class="code-badge">' + UI.esc(c.c) + "</div>" +
       "<div><h3>" + UI.esc(c.zh) + "<small>" + UI.esc(c.en) + "</small></h3></div></div>" +
       '<div class="aside-body">' +
       '<dl class="aside-row"><dt>立法机构</dt><dd>' + UI.esc(c.leg) + "<small>" + UI.esc(c.legEn) + "</small></dd></dl>" +
       '<dl class="aside-row"><dt>首都</dt><dd>' + UI.esc(c.cap) + " <small>" + UI.esc(UI.region(c.reg).zh) + "</small></dd></dl>" +
-      '<dl class="aside-row"><dt>入驻时间</dt><dd class="mono">' + UI.date(c.d) + "</dd></dl>" +
-      '<dl class="aside-row"><dt>联盟席位</dt><dd><span class="' + UI.tierClass(c.t) + '">' + UI.tierName(c.t) + "</span></dd></dl>" +
-      '<dl class="aside-row"><dt>成员编号</dt><dd class="mono">GCA-SEN-' + c.c + "-" + c.d.slice(0, 4) + "</dd></dl>" +
+      '<dl class="aside-row"><dt>邀请状态</dt><dd><span class="invite-chip">' + UI.esc(INVITE) + "</span></dd></dl>" +
+      '<dl class="aside-row"><dt>邀请时间</dt><dd class="mono">' + UI.date(c.d) + "</dd></dl>" +
+      '<dl class="aside-row"><dt>邀请席位</dt><dd><span class="' + UI.tierClass(c.t) + '">' + UI.tierName(c.t) + "</span></dd></dl>" +
+      '<dl class="aside-row"><dt>邀请编号</dt><dd class="mono">GCA-INV-SEN-' + c.c + "-" + c.d.slice(0, 4) + "</dd></dl>" +
       "</div>" +
       '<div class="aside-foot">' +
-      '<div class="aside-count"><span>本国 CEO 常务理事</span><b>' + ceoN + "</b></div>" + rel +
-      '<p class="aside-hint">' + UI.esc(seat) + " · 参议院／立法机构已通过联盟章程审查<br>点击地图或下方名录切换国家</p>" +
+      '<div class="aside-count"><span>本国 CEO 邀请对象</span><b>' + ceoN + "</b></div>" + rel +
+      '<p class="aside-hint">' + UI.esc(seat) + " · 当前状态：" + UI.esc(INVITE) + "，尚未完成正式确认<br>点击地图或下方名录切换国家</p>" +
       "</div>";
   }
 
@@ -158,19 +160,19 @@
     if (!grid) return;
     var list = filtered();
     if (resultLine) {
-      resultLine.innerHTML = "<span>已筛选 <b>" + list.length + "</b> / " + countries.length + " 个立法机构</span>" +
-        "<span>按大洲与入驻时间排序</span>";
+      resultLine.innerHTML = "<span>已筛选 <b>" + list.length + "</b> / " + countries.length + " 个受邀立法机构</span>" +
+        "<span>全部条目标注「" + UI.esc(INVITE) + "」</span>";
     }
     var shown = list.slice(0, state.limit);
     if (!shown.length) {
-      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><b>未找到匹配的国家</b>试试国家名称、英文代码或立法机构名称。</div>';
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><b>未找到匹配的受邀国家</b>试试国家名称、英文代码或立法机构名称。</div>';
     } else {
       grid.innerHTML = shown.map(function (c) {
-        return '<button class="country-card' + (c.c === state.selected ? " is-selected" : "") + '" data-c="' + c.c + '" aria-label="查看' + UI.esc(c.zh) + '参议院席位">' +
+        return '<button class="country-card' + (c.c === state.selected ? " is-selected" : "") + '" data-c="' + c.c + '" data-invite="true" aria-label="查看' + UI.esc(c.zh) + '参议院邀请状态，' + UI.esc(INVITE) + '">' +
           '<span class="cc">' + c.c + "</span>" +
           '<span class="cc-main"><span class="cc-name">' + UI.esc(c.zh) + " <em>" + UI.esc(c.en) + "</em></span>" +
           '<span class="cc-sub">' + UI.esc(c.leg) + "</span></span>" +
-          '<span class="cc-meta"><span class="' + UI.tierClass(c.t) + '">' + UI.tierName(c.t) + "</span><time>" + UI.date(c.d) + "</time></span>" +
+          '<span class="cc-meta"><span class="invite-chip">' + UI.esc(INVITE) + '</span><span class="' + UI.tierClass(c.t) + '">' + UI.tierName(c.t) + "</span></span>" +
           "</button>";
       }).join("");
     }

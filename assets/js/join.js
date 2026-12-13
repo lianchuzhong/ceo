@@ -1,4 +1,4 @@
-/* 入驻申请：双表单 + 回执生成 */
+/* 席位申请：双表单 + 回执生成 */
 (function () {
   "use strict";
   var UI = window.CEOA_UI;
@@ -99,7 +99,7 @@
     var id = "CEOA-" + tag + "-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" +
       String(Math.floor(1000 + Math.random() * 9000));
     var lines = [];
-    lines.push("CEO 全球联盟 · 入驻申请回执");
+    lines.push("CEO 全球联盟 · 席位申请回执");
     lines.push("GLOBAL CEO ALLIANCE · APPLICATION RECEIPT");
     lines.push("================================================");
     lines.push("回执编号：" + id);
@@ -135,7 +135,7 @@
     if (idEl) idEl.textContent = result.id;
     var mail = document.getElementById("mailReceipt");
     if (mail) {
-      var subject = "【入驻申请】" + (receiptText.indexOf("参议院") !== -1 ? "参议院 / 立法机构" : "CEO 常务理事") + " · " + receiptId;
+      var subject = "【席位申请】" + (receiptText.indexOf("参议院") !== -1 ? "参议院 / 立法机构" : "CEO 常务理事") + " · " + receiptId;
       mail.href = "mailto:" + SECRETARIAT + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(receiptText);
     }
     UI.openModal("receiptModal");

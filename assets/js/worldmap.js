@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var CA = window.CEOA || {};
+  var INVITE = CA.inviteStatus || "正在邀请";
   var W = window.WORLD_MAP || { w: 1000, h: 520, paths: {}, dots: {} };
   var NS = "http://www.w3.org/2000/svg";
 
@@ -54,7 +55,7 @@
       var d = W.paths[c.c];
       if (d) {
         var p = el("path", { d: d, "class": "land reg-" + c.reg, "data-c": c.c });
-        p.setAttribute("aria-label", c.zh + " · " + c.leg);
+        p.setAttribute("aria-label", c.zh + " · " + c.leg + " · " + INVITE);
         if (opts.interactive) {
           p.setAttribute("tabindex", "0");
           p.setAttribute("role", "button");
@@ -63,7 +64,7 @@
       }
       if (showDots && W.dots[c.c]) {
         var g = el("g", { "class": "map-dot", "data-c": c.c, tabindex: opts.interactive ? "0" : "-1", role: opts.interactive ? "button" : "presentation" });
-        g.setAttribute("aria-label", c.zh + " · " + c.leg);
+        g.setAttribute("aria-label", c.zh + " · " + c.leg + " · " + INVITE);
         g.appendChild(el("circle", { "class": "halo", cx: W.dots[c.c][0], cy: W.dots[c.c][1], r: 6 }));
         g.appendChild(el("circle", { "class": "core", cx: W.dots[c.c][0], cy: W.dots[c.c][1], r: 2.9 }));
         dots.appendChild(g);
@@ -104,7 +105,7 @@
       tooltip.innerHTML =
         "<b>" + window.CEOA_UI.esc(c.zh) + "</b>" +
         "<span>" + window.CEOA_UI.esc(c.leg) + "</span>" +
-        "<em>" + window.CEOA_UI.esc(c.c) + " · " + window.CEOA_UI.esc(window.CEOA_UI.region(c.reg).zh) + " · " + window.CEOA_UI.esc(window.CEOA_UI.tierName(c.t)) + "</em>";
+        "<em>" + window.CEOA_UI.esc(c.c) + " · " + window.CEOA_UI.esc(window.CEOA_UI.region(c.reg).zh) + " · " + window.CEOA_UI.esc(window.CEOA_UI.tierName(c.t)) + " · " + window.CEOA_UI.esc(INVITE) + "</em>";
       tooltip.classList.add("show");
       place(e);
     }

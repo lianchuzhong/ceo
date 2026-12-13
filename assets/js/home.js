@@ -4,6 +4,7 @@
   var CA = window.CEOA || {};
   var UI = window.CEOA_UI;
   if (!UI) return;
+  var INVITE = CA.inviteStatus || "正在邀请";
 
   /* ---------------- globe ---------------- */
   var canvas = document.getElementById("globeCanvas");
@@ -268,7 +269,7 @@
     (CA.regions || []).forEach(function (r) {
       var n = (CA.countries || []).filter(function (c) { return c.reg === r.k; }).length;
       var pct = total ? Math.round((n / total) * 100) : 0;
-      html += '<dl class="aside-row"><dt>' + UI.esc(r.zh) + "</dt><dd>" + n + " 个立法机构 <small>" +
+      html += '<dl class="aside-row"><dt>' + UI.esc(r.zh) + "</dt><dd>" + n + " 个受邀立法机构 <small>" +
         UI.esc(r.en) + " · " + pct + "%</small></dd></dl>";
     });
     counts.innerHTML = html;
@@ -286,8 +287,8 @@
       for (var i = 0; i < ceos.length; i++) if (ceos[i].id === id) c = ceos[i];
       if (!c) return;
       var country = UI.country(c.c);
-      out += '<a class="ceo-card" href="ceos.html#' + c.id + '">' +
-        '<span class="corner-mark" aria-hidden="true"></span>' +
+      out += '<a class="ceo-card" href="ceos.html#' + c.id + '" data-invite="true" aria-label="查看' + UI.esc(c.zh) + '的邀请资料，' + UI.esc(INVITE) + '">' +
+        '<span class="invite-chip">' + UI.esc(INVITE) + "</span>" +
         '<span class="ceo-avatar ' + (UI.isLatin(c) ? "latin" : "") + '">' + UI.esc(UI.initials(c)) + "</span>" +
         '<span class="ceo-name">' + UI.esc(c.zh) + "<small>" + UI.esc(c.en) + "</small></span>" +
         '<span class="ceo-role"><b>' + UI.esc(c.org) + "</b>" + UI.esc(c.role) + "</span>" +
