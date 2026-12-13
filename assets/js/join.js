@@ -4,7 +4,8 @@
   var UI = window.CEOA_UI;
   if (!UI) return;
 
-  var SECRETARIAT = "secretariat@ceo-alliance.org";
+  var CONTACT_EMAILS = ["cllcz@foxmail.com", "lianchuzhong@hotmail.com"];
+  var SECRETARIAT = CONTACT_EMAILS.join(",");
 
   /* ---------- tabs ---------- */
   var tabs = UI.qsa(".tab-btn");
@@ -111,12 +112,12 @@
     });
     lines.push("------------------------------------------------");
     lines.push("后续流程：");
-    lines.push("1. 秘书处资格预审（5 个工作日内）");
+    lines.push("1. 联盟资格预审（5 个工作日内）");
     lines.push("2. 合规与利益冲突尽调（约 15 个工作日）");
     lines.push("3. 相关理事会表决");
     lines.push("4. 联盟公报公示并签发成员证书");
     lines.push("");
-    lines.push("请将本回执与授权文件发送至：" + SECRETARIAT);
+    lines.push("请将本回执与授权文件发送至：" + CONTACT_EMAILS.join(" / "));
     lines.push("本回执由申请人在浏览器本地生成，编号仅用于申请沟通。");
     return { id: id, text: lines.join("\n") };
   }
@@ -202,7 +203,7 @@
       ];
       openReceipt(makeReceipt("senate", rows));
       var status = document.getElementById("senateStatus");
-      if (status) status.textContent = "回执已生成，请下载或发送至秘书处邮箱。";
+      if (status) status.textContent = "回执已生成，请下载或发送至造物主邮箱。";
       senateForm.reset();
     });
   }
@@ -231,7 +232,7 @@
       ];
       openReceipt(makeReceipt("ceo", rows));
       var status = document.getElementById("ceoStatus");
-      if (status) status.textContent = "回执已生成，请下载或发送至秘书处邮箱。";
+      if (status) status.textContent = "回执已生成，请下载或发送至造物主邮箱。";
       ceoForm.reset();
     });
   }
